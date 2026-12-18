@@ -1,0 +1,12 @@
+button {
+  /*for button text*/
+  border-radius: 0px !important;
+  text-transform: none !important;
+}
+html {
+  /*remove unnecessary scroll*/
+  overflow-y: auto !important;
+}
+.my-input.v-input .v-input__slot {
+  border-radius: 0px;
+}

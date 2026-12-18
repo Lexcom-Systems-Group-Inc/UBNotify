@@ -1,0 +1,32 @@
+[build]
+publish = "dist/"
+command = "yarn generate --modern"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    cache-control = "public,max-age=60"
+    X-XSS-Protection = "0"
+    Referrer-Policy = "no-referrer-when-downgrade"
+    X-Content-Type-Options = "nosniff"
+    Content-Security-Policy = '''
+    default-src 'self';
+    script-src 'self' 'unsafe-inline';
+    style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com 'unsafe-inline';
+    object-src 'none';
+    base-uri 'self';
+    connect-src 'self' https://api.ubnotify.com https://o527233.ingest.sentry.io;
+    font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com;
+    frame-src 'self';
+    img-src 'self' https://res.cloudinary.com https://api.ubnotify.com;
+    manifest-src 'self';
+    media-src 'self';
+    worker-src 'none';'''    
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "accelerometer=(), autoplay=(), camera=(self), cross-origin-isolated=(), fullscreen=(self), geolocation=(self), microphone=(self), payment=(self), sync-xhr=(self)"    
+
+[[headers]]
+  for = "/*.*"
+    [headers.values]
+    cache-control = "public,max-age=360000"
