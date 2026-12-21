@@ -1,0 +1,59 @@
+{
+  "installCommand": "yarn install --frozen-lockfile",
+  "buildCommand": "yarn generate --modern",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public,max-age=60"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "0"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer-when-downgrade"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com 'unsafe-inline'; object-src 'none'; base-uri 'self'; connect-src 'self' https://api.ubnotify.com https://o527233.ingest.sentry.io; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; frame-src 'self'; img-src 'self' https://res.cloudinary.com https://api.ubnotify.com; manifest-src 'self'; media-src 'self'; worker-src 'none';"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), autoplay=(), camera=(self), cross-origin-isolated=(), fullscreen=(self), geolocation=(self), microphone=(self), payment=(self), sync-xhr=(self)"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\..*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public,max-age=360000"
+        }
+      ]
+    }
+  ]
+}
